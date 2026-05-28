@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Client-side social story feature with localStorage, automatic 24-hour expiry, progress bars, and swipe navigation."
+    />
+    <title>Client-side Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="page-title">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Frontend demo</p>
+          <h1 id="page-title">Stories</h1>
+          <p class="hero-copy">
+            Upload short-lived images, preview them like social stories, and let them automatically disappear after 24 hours.
+          </p>
+        </div>
+      </header>
+
+      <section class="stories-card" aria-labelledby="stories-title">
+        <div class="stories-header">
+          <div>
+            <h2 id="stories-title">Your stories</h2>
+            <p id="story-count" class="muted" aria-live="polite">Loading stories…</p>
+          </div>
+          <button class="secondary-action" type="button" id="clear-expired-button">Clean expired</button>
+        </div>
+
+        <div class="story-rail-wrap">
+          <div id="story-rail" class="story-rail" aria-label="Story list">
+            <button
+              class="story-button story-create"
+              type="button"
+              id="create-story-button"
+              aria-label="Add a new story"
+            >
+              <span class="story-create-icon" aria-hidden="true">+</span>
+              <span class="story-label">Add</span>
+            </button>
+          </div>
+        </div>
+
+        <input id="story-file-input" type="file" accept="image/*" multiple hidden />
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">＋</div>
+          <h3>No stories yet</h3>
+          <p>Click the plus button to upload an image. It will be resized to fit within 1080 × 1920 and saved locally for 24 hours.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <section
+      id="story-viewer"
+      class="viewer"
+      aria-modal="true"
+      aria-label="Story viewer"
+      role="dialog"
+      hidden
+    >
+      <div class="viewer-scrim" data-close-viewer></div>
+
+      <article class="viewer-panel" id="viewer-panel">
+        <div class="progress-row" id="progress-row" aria-hidden="true"></div>
+
+        <header class="viewer-topbar">
+          <div class="viewer-meta">
+            <div class="viewer-avatar" aria-hidden="true"></div>
+            <div>
+              <strong>My story</strong>
+              <span id="viewer-time-left">Expires soon</span>
+            </div>
+          </div>
+          <div class="viewer-actions">
+            <button class="viewer-icon-button" type="button" id="delete-story-button" aria-label="Delete current story">
+              <span aria-hidden="true">×</span>
+            </button>
+            <button class="viewer-icon-button" type="button" id="close-viewer-button" aria-label="Close story viewer">
+              <span aria-hidden="true">Esc</span>
+            </button>
+          </div>
+        </header>
+
+        <img id="viewer-image" class="viewer-image" alt="Uploaded story" draggable="false" />
+
+        <button class="tap-zone tap-zone-left" type="button" id="previous-story-button" aria-label="Previous story"></button>
+        <button class="tap-zone tap-zone-right" type="button" id="next-story-button" aria-label="Next story"></button>
+      </article>
+    </section>
+
+    <noscript>
+      <div class="noscript-message">This project requires JavaScript to upload, save, and view stories.</div>
+    </noscript>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
